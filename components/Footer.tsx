@@ -52,6 +52,11 @@ export default function Footer() {
                 <span className="text-brand group-hover:translate-x-1 transition-transform">→</span> Contact
               </a>
             </li>
+            <li>
+              <a className="text-cream/80 hover:text-brand transition-colors duration-300 text-sm flex items-center gap-2 group" href="/warranty-terms">
+                <span className="text-brand group-hover:translate-x-1 transition-transform">→</span> Warranty Terms
+              </a>
+            </li>
           </ul>
         </div>
 
