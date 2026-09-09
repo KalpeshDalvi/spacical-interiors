@@ -3,9 +3,23 @@ const nextConfig = {
     ignoreDuringBuilds: true,
   },
   images: {
-    // Cloud Run serves the public assets directly. Disabling the Next.js image
-    // optimizer avoids runtime optimizer failures in this lightweight container.
+    // Serve local public assets directly on Cloud Run instead of using the
+    // runtime image optimizer, which was returning broken images.
     unoptimized: true,
+  },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        // The original modular-kitchen.jpg in the repo is an empty file.
+        // Reuse the valid kitchen image until that asset is replaced.
+        {
+          source: "/images/modular-kitchen.jpg",
+          destination: "/images/kitchen1.jpg",
+        },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
   },
 };
 
