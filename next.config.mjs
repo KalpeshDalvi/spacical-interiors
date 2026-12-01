@@ -1,4 +1,5 @@
 const nextConfig = {
+  experimental: { instrumentationHook: true },
   eslint: {
     ignoreDuringBuilds: true,
   },
