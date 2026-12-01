@@ -9,7 +9,14 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@opentelemetry/api": "1.9.0",
+    "@opentelemetry/core": "2.2.0",
+    "@opentelemetry/otlp-transformer": "0.208.0",
+    "@opentelemetry/resources": "2.2.0",
+    "@opentelemetry/sdk-trace-base": "2.2.0",
+    "@opentelemetry/sdk-trace-node": "2.2.0",
     "framer-motion": "^12.23.25",
+    "google-auth-library": "9.15.1",
     "next": "^14.2.33",
     "react": "18.3.1",
     "react-dom": "18.3.1"
