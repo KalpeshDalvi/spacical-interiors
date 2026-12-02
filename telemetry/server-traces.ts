@@ -5,6 +5,7 @@ import { resourceFromAttributes } from "@opentelemetry/resources";
 import { BatchSpanProcessor, TraceIdRatioBasedSampler, type ReadableSpan, type SpanExporter } from "@opentelemetry/sdk-trace-base";
 import { NodeTracerProvider } from "@opentelemetry/sdk-trace-node";
 import { GoogleAuth, type IdTokenClient } from "google-auth-library";
+import { correlatedErrorProcessor } from "./correlated-errors";
 
 const resource = resourceFromAttributes({ "service.name": "spacical-interiors" });
 const methods = new Set(["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "CONNECT", "TRACE"]);
@@ -95,10 +96,12 @@ export function registerServerTraces() {
       receiver.search || receiver.hash || !/^[A-Za-z0-9_-]{24,128}$/.test(key) ||
       !Number.isFinite(sampleRate) || sampleRate < 0 || sampleRate > 1) throw new Error("Trace settings are invalid");
 
+  const errorLogs = process.env.SIGNALDECK_STRUCTURED_TRACE_LOGS === "true"
+    ? correlatedErrorProcessor(process.env.SIGNALDECK_TRACE_LOG_PROJECT) : undefined;
   const provider = new NodeTracerProvider({
     resource,
     sampler: new TraceIdRatioBasedSampler(sampleRate),
-    spanProcessors: [new BatchSpanProcessor(new SignalDeckExporter(receiver, key, loopback), {
+    spanProcessors: [...(errorLogs ? [errorLogs] : []), new BatchSpanProcessor(new SignalDeckExporter(receiver, key, loopback), {
       maxQueueSize: 256, maxExportBatchSize: 32, scheduledDelayMillis: 250, exportTimeoutMillis: 3000,
     })],
   });
